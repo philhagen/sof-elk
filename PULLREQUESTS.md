@@ -15,8 +15,7 @@ The code in this repository is used in a number of different environments, so th
 
 Consult the [sample Filebeat prospector](lib/filebeat_inputs/filebeat_template.yml.sample) for information on how to create a new Filebeat log source.  If extending an existing log type (e.g. syslog), this is not needed.
 
-Consult the [sample parsing configuration file](configfiles/6xxx-parsing_template.conf.sample) for information on how to build a filter configuration file.
+Consult the [sample parsing configuration file](configfiles-templates/6xxx-parsing_template.conf.sample) for information on how to build a filter configuration file.
 
-Consult the [sample output configuration file](confgfiles/configfiles/9xxx-output-template.conf.sample) for information on how to build an output configuration file.  If extending an existing log type (e.g. syslog), this is not needed.
 
-Consult the [sample template file](lib/elasticsearch-example-template.json.sample) for a basic Elasticsearch template for your index, unless using an existing index.  If inserting to an existing index, you would instead modify that index template rather than creating a new one.
+Consult the [sample template file](lib/elasticsearch_templates/index_templates/000_index-example.json.sample) for a basic Elasticsearch template for your index, unless using an existing index.  If inserting to an existing index, you would instead modify that index template rather than creating a new one.
