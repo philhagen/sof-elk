@@ -22,11 +22,21 @@
             }
           }
         },
-        "ttl": {
-          "type": "integer"
+        "dns": {
+          "properties": {
+            "answers": {
+              "properties": {
+                "ttl": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
         },
-        "key_id": {
-          "type": "keyword"
+        "ssh": {
+          "properties": {
+            "key_id": "keyword"
+          }
         }
       }
     }
