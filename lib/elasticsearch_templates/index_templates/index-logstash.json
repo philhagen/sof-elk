@@ -35,7 +35,9 @@
         },
         "ssh": {
           "properties": {
-            "key_id": "keyword"
+            "key_id": {
+              "type": "keyword"
+            }
           }
         }
       }
