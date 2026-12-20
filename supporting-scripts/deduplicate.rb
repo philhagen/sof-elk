@@ -1,18 +1,16 @@
 # SOF-ELK® Supporting script
 # (C)2026 Lewes Technology Consulting, LLC
 #
-# This script deduplicates elements in an array
-# If the destination field is not specified, the source field will be overwritten
-# If the destination field already exists, it will be overwritten
-# for example:
-# - source: {"foo": [ "aaa", "bbb", "ccc", "aaa", "ddd" ] }
-# - result: {"foo": [ "aaa", "bbb", "ccc", "ddd" ] }
+# This script deduplicates elements in all fields provided in an array
+# Each field named in the array is overwritten with the deduplicated version
+# for example, with source_fields => ["foo", "[bar][ack]"]:
+# - source: {"foo": [ "aaa", "bbb", "aaa" ], "bar": {"ack": [ 1, 2, 1 ] } }
+# - result: {"foo": [ "aaa", "bbb" ], "bar": {"ack": [ 1, 2 ] } }
 
 # the value of `params` is the value of the hash passed to `script_params`
 # in the logstash configuration
 def register(params)
-  @source_field = params.fetch("source_field")
-  @destination_field = params.fetch("destination_field") || @source_field
+  @source_fields = Array(params.fetch("source_fields"))
 end
 
 # the filter method receives an event and must return a list of events.
@@ -20,102 +18,118 @@ end
 # while creating new ones only requires you to add a new instance of
 # LogStash::Event to the returned array
 def filter(event)
-  source_data = event.get(@source_field)
+  for source in @source_fields do
+    source_data = event.get(source)
 
-  # if source field is not present
-  if source_data.nil?
-    event.tag("#{@source_field}_not_found")
-    return [event]
+    if source_data.nil?
+        next
+    end
+
+    unless source_data.is_a?(Array)
+      event.tag("deduplicate:unexpected_type")
+      next
+    end
+
+    deduplicated_data = source_data.uniq
+    event.set(source, deduplicated_data)
   end
 
-  unless source_data.is_a?(Array)
-    event.tag("#{@source_field}_unexpected_type")
-    return [event]
-  end
-
-  deduplicated_data = source_data.uniq
-
-  event.set(@destination_field, deduplicated_data)
   return [event]
 end
 
 ## Validation tests
-test "single entry in source array" do
-  parameters {{ "source_field" => "source", "destination_field" => "dest" }}
-  in_event {{ "source" => [ "aaa" ] }}
+test "single source field, single entry in array" do
+  parameters {{ "source_fields" => ["x"] }}
+  in_event {{ "x" => [ "aaa" ] }}
   expect("the resulting element is a single-item array, the same as the input") { |events|
-    events.first.get("[dest]") == [ "aaa" ]
+    events.first.get("[x]") == [ "aaa" ]
   }
 end
 
-test "destination omitted, source is deduplicated in place" do
-  parameters {{ "source_field" => "source" }}
-  in_event {{ "source" => [ "aaa", "bbb", "aaa" ] }}
-  expect("the source field is deduplicated in place") { |events|
-    events.first.get("[source]") == [ "aaa", "bbb" ]
+test "multiple source fields, single source in each array" do
+  parameters {{ "source_fields" => [ "x", "y" ] }}
+  in_event {{ "x" => [ "bbb" ], "y" => [ "ccc" ] }}
+  expect("each source field is deduplicated in place") { |events|
+    events.first.get("[x]") == [ "bbb" ] &&
+    events.first.get("[y]") == [ "ccc" ]
   }
 end
 
-test "two identical entries in source array" do
-  parameters {{ "source_field" => "source", "destination_field" => "dest" }}
-  in_event {{ "source" => [ "aaa", "aaa" ] }}
+test "single source field, two identical entries in source array" do
+  parameters {{ "source_fields" => [ "x" ] }}
+  in_event {{ "x" => [ "aaa", "aaa" ] }}
   expect("the resulting element is just one entry") { |events|
-    events.first.get("[dest]") == [ "aaa" ]
+    events.first.get("[x]") == [ "aaa" ]
   }
 end
 
-test "multiple, unique entries in source array" do
-  parameters {{ "source_field" => "source", "destination_field" => "dest" }}
-  in_event {{ "source" => [ "aaa", "bbb", "ccc" ] }}
-  expect("the resulting element is an array, the same as the input") { |events|
-    events.first.get("[dest]") == [ "aaa", "bbb", "ccc" ]
+test "multiple source fields, multiple, unique entries in source array" do
+  parameters {{ "source_fields" => [ "x", "y" ] }}
+  in_event {{ "x" => [ "aaa", "bbb", "ccc" ], "y" => [ "fff", "ggg", "hhh" ] }}
+  expect("each resulting element is an array, the same as the input") { |events|
+    events.first.get("[x]") == [ "aaa", "bbb", "ccc" ] &&
+    events.first.get("[y]") == [ "fff", "ggg", "hhh" ]
   }
 end
 
-test "multiple, repeated entries in source array" do
-  parameters {{ "source_field" => "source", "destination_field" => "dest" }}
-  in_event {{ "source" => [ "aaa", "bbb", "ccc", "aaa", "ddd" ] }}
+test "single source field, multiple, repeated entries in source array" do
+  parameters {{ "source_fields" => [ "x" ] }}
+  in_event {{ "x" => [ "aaa", "bbb", "ccc", "aaa", "ddd" ] }}
   expect("the resulting element is a deduplicated array"){ |events|
-    events.first.get("[dest]") == [ "aaa", "bbb", "ccc", "ddd" ]
+    events.first.get("[x]") == [ "aaa", "bbb", "ccc", "ddd" ]
   }
 end
 
-test "source and destination are the same field" do
-  parameters {{ "source_field" => "source", "destination_field" => "source" }}
-  in_event {{ "source" => [ "aaa", "bbb", "aaa" ] }}
-  expect("the field is deduplicated in place") { |events|
-    events.first.get("[source]") == [ "aaa", "bbb" ]
-  }
-end
-
-test "existing destination is overwritten" do
-  parameters {{ "source_field" => "source", "destination_field" => "dest" }}
-  in_event {{ "source" => [ "aaa", "aaa" ], "dest" => "old" }}
-  expect("the destination holds the deduplicated array") { |events|
-    events.first.get("[dest]") == [ "aaa" ]
-  }
-end
-
-test "nested source and destination fields" do
-  parameters {{ "source_field" => "[a][src]", "destination_field" => "[a][dst]" }}
+test "single, nested source field" do
+  parameters {{ "source_fields" => [ "[a][src]" ] }}
   in_event {{ "a" => { "src" => [ "x", "y", "x" ] } }}
-  expect("the nested destination is deduplicated") { |events|
-    events.first.get("[a][dst]") == [ "x", "y" ]
+  expect("the nested field is deduplicated") { |events|
+    events.first.get("[a][src]") == [ "x", "y" ]
+  }
+end
+
+test "multiple, nested source fields" do
+  parameters {{ "source_fields" => [ "[a][src]", "[b][foo]" ] }}
+  in_event {{ "a" => { "src" => [ "x", "y", "x"] }, "b" => { "foo" => [ "a", "x" ] } }}
+  expect("each nested field is deduplicated") { |events|
+    events.first.get("[a][src]") == [ "x", "y" ] &&
+    events.first.get("[b][foo]") == [ "a", "x" ]
+  }
+end
+
+test "mix of nested and single fields" do
+  parameters {{ "source_fields" => [ "[a][src]", "x" ] }}
+  in_event {{ "a" => { "src" => [ 1, 2, 1, 3 ] }, "x" => [ 8, 8, 8, 8, 8 ] }}
+  expect("each of the nested and single fields is deduplicated") { |events|
+    events.first.get("[a][src]") == [ 1, 2, 3 ] &&
+    events.first.get("x") == [ 8 ]
   }
 end
 
 test "nonexistent source field" do
-  parameters {{ "source_field" => "source", "destination_field" => "dest" }}
+  parameters {{ "source_fields" => [ "source" ] }}
   in_event {{ "source2" => [ "aaa", "bbb" ] }}
-  expect("the event is tagged"){ |events|
-    events.first.get("tags")&.include?("source_not_found")
+  expect("the event is unchanged"){ |events|
+    events.first.get("tags").nil? &&
+    events.first.get("source2") == [ "aaa", "bbb" ]
   }
 end
 
 test "source field not an array" do
-  parameters {{ "source_field" => "source", "destination_field" => "dest" }}
+  parameters {{ "source_fields" => [ "source" ] }}
   in_event {{ "source" => "aaa" }}
-  expect("the event is tagged"){ |events|
-    events.first.get("tags")&.include?("source_unexpected_type")
+  expect("the event is tagged and the source field is unchanged"){ |events|
+    events.first.get("tags")&.include?("deduplicate:unexpected_type") &&
+    events.first.get("source") == "aaa"
+  }
+end
+
+test "single bad field" do
+  parameters {{ "source_fields" => [ "x", "y" ] }}
+  in_event {{ "x" => "zzz", "y" => [ "aaa", "aaa" ] }}
+  expect("the event is tagged, y is deduplicated, and x is unchanged") { |events|
+    events.first.get("[y]") == [ "aaa" ] &&
+    events.first.get("[x]") == "zzz" &&
+    events.first.get("tags")&.include?("deduplicate:unexpected_type")
   }
 end
