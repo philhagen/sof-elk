@@ -209,14 +209,14 @@ operation.add_argument(
     default=False,
     help="Remove all documents from all indices.",
 )
-# parser.add_argument(
-#     "-r",
-#     "--reload",
-#     dest="reload",
-#     action="store_true",
-#     default=False,
-#     help="Reload source files from the local filesystem, as indicated by existing documents and their respective sources, or the index and the documents it contains.",
-# )
+parser.add_argument(
+    "-r",
+    "--reload",
+    dest="reload",
+    action="store_true",
+    default=False,
+    help="Reload source files from the local filesystem, as indicated by existing documents and their respective sources, or the index and the documents it contains.",
+)
 parser.add_argument(
     "-y",
     "--yes",
@@ -226,8 +226,8 @@ parser.add_argument(
     help="Suppress all interactive verifications by answering 'yes' to each.  Useful for scripting but beware - you won't get a chance to change course!",
 )
 args = parser.parse_args()
-# this is a short-circuit to temporarily (re-)disable the reload functionality
-args.reload = False
+# this is a short-circuit! force-set to false to when temporarily disabling the reload functionality
+# args.reload = False
 
 # create Elasticsearch handle
 es = Elasticsearch(["http://localhost:9200"])
