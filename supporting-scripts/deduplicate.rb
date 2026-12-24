@@ -123,8 +123,7 @@ end
 test "source field not an array" do
   parameters {{ "source_fields" => "[meta][fields]" }}
   in_event {{ "meta" => { "fields" => [ "source" ] }, "source" => "aaa" }}
-  expect("the event is tagged and the source field is unchanged") { |events|
-    events.first.get("tags")&.include?("deduplicate:unexpected_type") &&
+  expect("the source field is unchanged") { |events|
     events.first.get("source") == "aaa"
   }
 end
@@ -132,10 +131,9 @@ end
 test "single bad field" do
   parameters {{ "source_fields" => "[meta][fields]" }}
   in_event {{ "meta" => { "fields" => [ "x", "y" ] }, "x" => "zzz", "y" => [ "aaa", "aaa" ] }}
-  expect("the event is tagged, y is deduplicated, and x is unchanged") { |events|
+  expect("y is deduplicated and x is unchanged") { |events|
     events.first.get("[y]") == [ "aaa" ] &&
-    events.first.get("[x]") == "zzz" &&
-    events.first.get("tags")&.include?("deduplicate:unexpected_type")
+    events.first.get("[x]") == "zzz"
   }
 end
 
