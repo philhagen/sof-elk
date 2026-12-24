@@ -31,7 +31,7 @@ def filter(event)
     end
 
     unless source_data.is_a?(Array)
-      event.tag("deduplicate:unexpected_type")
+      event.tag("deduplicate:#{source}_unexpected_type")
       next
     end
 
