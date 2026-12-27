@@ -353,6 +353,12 @@ dns.question.name,,plaso,,6601-plaso.conf,ECS,https://www.elastic.co/docs/refere
 dns.question.name,,syslog,,6010-snare.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-dns#field-dns-question-name
 dns.question.name,,syslog,,6013-bindquery.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-dns#field-dns-question-name
 dns.question.name,,zeek_dns,,6200-zeek_dns.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-dns#field-dns-question-name
+dns.question.tld.domain,,all,,8001-postprocess-dns.conf,SOF-ELK,
+dns.question.tld.sld,,all,,8001-postprocess-dns.conf,SOF-ELK,
+dns.question.tld.subdomain,,all,,8001-postprocess-dns.conf,SOF-ELK,
+dns.question.tld.tld,,all,,8001-postprocess-dns.conf,SOF-ELK,
+dns.question.tld.top_level_domain,,all,,8001-postprocess-dns.conf,SOF-ELK,
+dns.question.tld.trd,,all,,8001-postprocess-dns.conf,SOF-ELK,
 dns.question.type,,archive-passivedns,,6014-passivedns.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-dns#field-dns-question-type
 dns.question.type,,archive-passivedns,,6014-passivedns.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-dns#field-dns-question-type
 dns.question.type,,syslog,,6013-bindquery.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-dns#field-dns-question-type
@@ -1091,6 +1097,18 @@ user_agent.os.full,created by useragent filter,all,,8054-postprocess-useragent.c
 user_agent.os.name,created by useragent filter,all,,8054-postprocess-useragent.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-os#field-os-name
 user_agent.os.version,created by useragent filter,all,,8054-postprocess-useragent.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-os#field-os-version
 user_agent.version,created by useragent filter,all,,8054-postprocess-useragent.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-user_agent#field-user-agent-version
+url.tld.domain,,httpdlog,,8004-postprocess-httpd.conf,SOF-ELK,
+url.tld.domain,,zeek_http,,8004-postprocess-httpd.conf,SOF-ELK,
+url.tld.sld,,httpdlog,,8004-postprocess-httpd.conf,SOF-ELK,
+url.tld.sld,,zeek_http,,8004-postprocess-httpd.conf,SOF-ELK,
+url.tld.subdomain,,httpdlog,,8004-postprocess-httpd.conf,SOF-ELK,
+url.tld.subdomain,,zeek_http,,8004-postprocess-httpd.conf,SOF-ELK,
+url.tld.tld,,httpdlog,,8004-postprocess-httpd.conf,SOF-ELK,
+url.tld.tld,,zeek_http,,8004-postprocess-httpd.conf,SOF-ELK,
+url.tld.top_level_domain,,httpdlog,,8004-postprocess-httpd.conf,SOF-ELK,
+url.tld.top_level_domain,,zeek_http,,8004-postprocess-httpd.conf,SOF-ELK,
+url.tld.trd,,httpdlog,,8004-postprocess-httpd.conf,SOF-ELK,
+url.tld.trd,,zeek_http,,8004-postprocess-httpd.conf,SOF-ELK,
 user.domain,,syslog,,6010-snare.conf,filebeat,https://www.elastic.co/docs/reference/ecs/ecs-user#field-user-domain
 user.domain,copy of winlog.user.domain,syslog,,6010-snare.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-user#field-user-domain
 user.id_type,,syslog,,6010-snare.conf,SOF-ELK,

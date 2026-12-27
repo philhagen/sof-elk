@@ -30,6 +30,13 @@
                   "type": "integer"
                 }
               }
+            },
+            "question": {
+              "properties": {
+                "tld": {
+                  "type": "flattened"
+                }
+              }
             }
           }
         },
