@@ -1076,7 +1076,8 @@ tls.ssl_sni_matches_cert,,zeek_ssl,,6203-zeek_ssl.conf,SOF-ELK,
 tls.version,,httpdlog,,6100-httpd.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-tls#field-tls-version
 tls.version,,zeek_ssl,,6203-zeek_ssl.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-tls#field-tls-version
 url.domain,,httpdlog,,6100-httpd.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-url#field-url-domain
-url.original,,httpdlog,,6100-httpd.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-url#field-url-domain
+url.domain,,zeek_http,,6201-zeek_http.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-url#field-url-domain
+url.original,,httpdlog,,6100-httpd.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-url#field-url-original
 url.password,,zeek_http,,6201-zeek_http.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-url#field-url-password
 url.path,,azure,,6801-azure.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-url#field-url-path
 url.path,,httpdlog,,6100-httpd.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-url#field-url-path
@@ -1084,6 +1085,18 @@ url.path,,kubernetes,,6952-kubernetes.conf,ECS,https://www.elastic.co/docs/refer
 url.path,,zeek_http,,6201-zeek_http.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-url#field-url-path
 url.query,,httpdlog,,6100-httpd.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-url#field-url-query
 url.scheme,,httpdlog,,6100-httpd.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-url#field-url-scheme
+url.tld.domain,,httpdlog,,8004-postprocess-httpd.conf,SOF-ELK,
+url.tld.domain,,zeek_http,,8004-postprocess-httpd.conf,SOF-ELK,
+url.tld.sld,,httpdlog,,8004-postprocess-httpd.conf,SOF-ELK,
+url.tld.sld,,zeek_http,,8004-postprocess-httpd.conf,SOF-ELK,
+url.tld.subdomain,,httpdlog,,8004-postprocess-httpd.conf,SOF-ELK,
+url.tld.subdomain,,zeek_http,,8004-postprocess-httpd.conf,SOF-ELK,
+url.tld.tld,,httpdlog,,8004-postprocess-httpd.conf,SOF-ELK,
+url.tld.tld,,zeek_http,,8004-postprocess-httpd.conf,SOF-ELK,
+url.tld.top_level_domain,,httpdlog,,8004-postprocess-httpd.conf,SOF-ELK,
+url.tld.top_level_domain,,zeek_http,,8004-postprocess-httpd.conf,SOF-ELK,
+url.tld.trd,,httpdlog,,8004-postprocess-httpd.conf,SOF-ELK,
+url.tld.trd,,zeek_http,,8004-postprocess-httpd.conf,SOF-ELK,
 user_agent.device.name,created by useragent filter,all,,8054-postprocess-useragent.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-user_agent#field-user-agent-device-name
 user_agent.name,created by useragent filter,all,,8054-postprocess-useragent.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-user_agent#field-user-agent-name
 user_agent.original,,aws,,6901-aws.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-user_agent#field-user-agent-original
@@ -1097,18 +1110,6 @@ user_agent.os.full,created by useragent filter,all,,8054-postprocess-useragent.c
 user_agent.os.name,created by useragent filter,all,,8054-postprocess-useragent.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-os#field-os-name
 user_agent.os.version,created by useragent filter,all,,8054-postprocess-useragent.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-os#field-os-version
 user_agent.version,created by useragent filter,all,,8054-postprocess-useragent.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-user_agent#field-user-agent-version
-url.tld.domain,,httpdlog,,8004-postprocess-httpd.conf,SOF-ELK,
-url.tld.domain,,zeek_http,,8004-postprocess-httpd.conf,SOF-ELK,
-url.tld.sld,,httpdlog,,8004-postprocess-httpd.conf,SOF-ELK,
-url.tld.sld,,zeek_http,,8004-postprocess-httpd.conf,SOF-ELK,
-url.tld.subdomain,,httpdlog,,8004-postprocess-httpd.conf,SOF-ELK,
-url.tld.subdomain,,zeek_http,,8004-postprocess-httpd.conf,SOF-ELK,
-url.tld.tld,,httpdlog,,8004-postprocess-httpd.conf,SOF-ELK,
-url.tld.tld,,zeek_http,,8004-postprocess-httpd.conf,SOF-ELK,
-url.tld.top_level_domain,,httpdlog,,8004-postprocess-httpd.conf,SOF-ELK,
-url.tld.top_level_domain,,zeek_http,,8004-postprocess-httpd.conf,SOF-ELK,
-url.tld.trd,,httpdlog,,8004-postprocess-httpd.conf,SOF-ELK,
-url.tld.trd,,zeek_http,,8004-postprocess-httpd.conf,SOF-ELK,
 user.domain,,syslog,,6010-snare.conf,filebeat,https://www.elastic.co/docs/reference/ecs/ecs-user#field-user-domain
 user.domain,copy of winlog.user.domain,syslog,,6010-snare.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-user#field-user-domain
 user.id_type,,syslog,,6010-snare.conf,SOF-ELK,
