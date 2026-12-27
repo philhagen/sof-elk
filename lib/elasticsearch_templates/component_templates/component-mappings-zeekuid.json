@@ -3,14 +3,23 @@
     "mappings": {
       "dynamic_templates": [
         {
-          "guid_fields": {
+          "uid_fields": {
             "mapping": {
               "type": "keyword"
             },
-            "match": "*uid"
+            "match": [ "*.fuid", "*_fuid", "*_fuids" ]
           }
         }
-      ]
+      ],
+      "properties": {
+        "zeek": {
+          "properties": {
+            "session_id": {
+              "type": "keyword"
+            }
+          }
+        }
+      }
     }
   },
   "_meta": {
