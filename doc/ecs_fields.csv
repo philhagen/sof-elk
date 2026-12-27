@@ -878,6 +878,12 @@ related.hash,,syslog,,6010-snare.conf,ECS,https://www.elastic.co/docs/reference/
 related.ip,,all,,8051-postprocess-ip_addresses.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-related#field-related-ip
 related.mac,,all,,8053-postprocess-mac.conf,SOF-ELK,
 related.port,,all,,8051-postprocess_ports.conf,SOF-ELK,
+related.registered_domain,,httpd,,8004-postprocess-httpd.conf,SOF-ELK,
+related.registered_domain,,logstash,,8001-postprocess-dns.conf,SOF-ELK,
+related.subdomain,,httpd,,8004-postprocess-httpd.conf,SOF-ELK,
+related.subdomain,,logstash,,8001-postprocess-dns.conf,SOF-ELK,
+related.top_level_domain,,httpd,,8004-postprocess-httpd.conf,SOF-ELK,
+related.top_level_domain,,logstash,,8001-postprocess-dns.conf,SOF-ELK,
 related.user,,hayabusa,,6605-hayabusa.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-related#field-related-user
 related.user,,plaso,,6601-plaso.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-related#field-related-user
 related.user,,syslog,,6010-snare.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-related#field-related-user
