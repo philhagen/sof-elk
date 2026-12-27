@@ -353,12 +353,9 @@ dns.question.name,,plaso,,6601-plaso.conf,ECS,https://www.elastic.co/docs/refere
 dns.question.name,,syslog,,6010-snare.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-dns#field-dns-question-name
 dns.question.name,,syslog,,6013-bindquery.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-dns#field-dns-question-name
 dns.question.name,,zeek_dns,,6200-zeek_dns.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-dns#field-dns-question-name
-dns.question.tld.domain,,all,,8001-postprocess-dns.conf,SOF-ELK,
-dns.question.tld.sld,,all,,8001-postprocess-dns.conf,SOF-ELK,
-dns.question.tld.subdomain,,all,,8001-postprocess-dns.conf,SOF-ELK,
-dns.question.tld.tld,,all,,8001-postprocess-dns.conf,SOF-ELK,
-dns.question.tld.top_level_domain,,all,,8001-postprocess-dns.conf,SOF-ELK,
-dns.question.tld.trd,,all,,8001-postprocess-dns.conf,SOF-ELK,
+dns.question.registered_domain,created by tld filter,all,,8001-postprocess-dns.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-dns#field-dns-question-registered-domain
+dns.question.subdomain,created by tld filter,all,,8001-postprocess-dns.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-dns#field-dns-question-subdomain
+dns.question.top_level_domain,created by tld filter,all,,8001-postprocess-dns.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-dns#field-dns-question-top-level-domain
 dns.question.type,,archive-passivedns,,6014-passivedns.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-dns#field-dns-question-type
 dns.question.type,,archive-passivedns,,6014-passivedns.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-dns#field-dns-question-type
 dns.question.type,,syslog,,6013-bindquery.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-dns#field-dns-question-type
@@ -1084,19 +1081,13 @@ url.path,,httpdlog,,6100-httpd.conf,ECS,https://www.elastic.co/docs/reference/ec
 url.path,,kubernetes,,6952-kubernetes.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-url#field-url-path
 url.path,,zeek_http,,6201-zeek_http.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-url#field-url-path
 url.query,,httpdlog,,6100-httpd.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-url#field-url-query
+url.registered_domain,created by tld filter,httpdlog,,8004-postprocess-httpd.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-url#field-url-registered-domain
+url.registered_domain,created by tld filter,zeek_http,,8004-postprocess-httpd.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-url#field-url-registered-domain
 url.scheme,,httpdlog,,6100-httpd.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-url#field-url-scheme
-url.tld.domain,,httpdlog,,8004-postprocess-httpd.conf,SOF-ELK,
-url.tld.domain,,zeek_http,,8004-postprocess-httpd.conf,SOF-ELK,
-url.tld.sld,,httpdlog,,8004-postprocess-httpd.conf,SOF-ELK,
-url.tld.sld,,zeek_http,,8004-postprocess-httpd.conf,SOF-ELK,
-url.tld.subdomain,,httpdlog,,8004-postprocess-httpd.conf,SOF-ELK,
-url.tld.subdomain,,zeek_http,,8004-postprocess-httpd.conf,SOF-ELK,
-url.tld.tld,,httpdlog,,8004-postprocess-httpd.conf,SOF-ELK,
-url.tld.tld,,zeek_http,,8004-postprocess-httpd.conf,SOF-ELK,
-url.tld.top_level_domain,,httpdlog,,8004-postprocess-httpd.conf,SOF-ELK,
-url.tld.top_level_domain,,zeek_http,,8004-postprocess-httpd.conf,SOF-ELK,
-url.tld.trd,,httpdlog,,8004-postprocess-httpd.conf,SOF-ELK,
-url.tld.trd,,zeek_http,,8004-postprocess-httpd.conf,SOF-ELK,
+url.subdomain,created by tld filter,httpdlog,,8004-postprocess-httpd.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-url#field-url-subdomain
+url.subdomain,created by tld filter,zeek_httpd,,8004-postprocess-httpd.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-url#field-url-subdomain
+url.top_level_domain,created by tld filter,httpdlog,,8004-postprocess-httpd.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-url#field-url-top-level-domain
+url.top_level_domain,created by tld filter,zeek_http,,8004-postprocess-httpd.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-url#field-url-top-level-domain
 user_agent.device.name,created by useragent filter,all,,8054-postprocess-useragent.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-user_agent#field-user-agent-device-name
 user_agent.name,created by useragent filter,all,,8054-postprocess-useragent.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-user_agent#field-user-agent-name
 user_agent.original,,aws,,6901-aws.conf,ECS,https://www.elastic.co/docs/reference/ecs/ecs-user_agent#field-user-agent-original

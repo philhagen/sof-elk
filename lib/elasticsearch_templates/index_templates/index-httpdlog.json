@@ -48,13 +48,6 @@
               }
             }
           }
-        },
-        "url": {
-          "properties": {
-            "tld": {
-              "type": "flattened"
-            }
-          }
         }
       }
     }
