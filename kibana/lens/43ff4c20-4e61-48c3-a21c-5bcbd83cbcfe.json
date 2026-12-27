@@ -95,13 +95,13 @@
         "layerId": "6c3e1aff-d447-49ea-92ae-d597980f5a20",
         "layerType": "data",
         "paging": {
-          "enabled": true,
+          "enabled": false,
           "size": 10
         },
         "rowHeight": "single"
       }
     },
-    "title": "DNS Queries",
+    "title": "DNS Hostname Queries",
     "version": 2,
     "visualizationType": "lnsDatatable"
   },
