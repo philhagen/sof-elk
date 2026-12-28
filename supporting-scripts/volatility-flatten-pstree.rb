@@ -72,7 +72,7 @@ end
 test "when one child process" do
   parameters {{ "source" => "raw", "target" => "output" }}
   in_event {{ "raw" => { "Audit" => nil, "Cmd" => nil, "PID" => 4, "__children" => [{ "Audit" => "MemCompression", "Cmd" => "MemCompression", "PID" => 1816, "__children" => [] } ] } }}
-  
+
   expect("events are returned flat, without __children") { |events|
     events.first.get("[output][0][Audit]") == nil &&
     events.first.get("[output][0][Cmd]") == nil &&

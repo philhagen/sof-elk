@@ -6,6 +6,6 @@
     "id": "all-records",
     "name": "all-records",
     "timeFieldName": "@timestamp",
-    "title": "appleul-*,aws-*,azure-*,evtxlogs-*,filesystem-*,gcp-*,gws-*,httpdlog-*,icsnpp-*,kubernetes-*,lnkfiles-*,logstash-*,microsoft365-*,netflow-*,plaso-*,prefetch-*,volatility-*,zeek-*"
+    "title": "appleul-*,aws-*,azure-*,browser-*,evtxlogs-*,filesystem-*,gws-*,httpdlog-*,icsnpp-*,jumplists-*,kubernetes-*,lnkfiles-*,logstash-*,microsoft365-*,netflow-*,plaso-*,prefetch-*,registry-*,shellbags-*,volatility-*,zeek-*"
   }
 }
