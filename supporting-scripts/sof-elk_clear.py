@@ -34,7 +34,7 @@ def confirm(prompt=None, default_resp=False, noninteractive=False):
     'default_resp' should be set to the default value assumed by the caller when
     user simply types ENTER.
 
-    If 'noninteractive' is true, do not display or prompt anything, just return the value specified in 'noninteractive_action'
+    If 'noninteractive' is true, do not display or prompt anything, just return True
 
     >>> confirm(prompt='Create Directory?', default_resp=True)
     Create Directory? [y]|n:
