@@ -13,17 +13,6 @@
                 "2b25b1dc-9622-42db-957e-22a65474c5bd"
               ],
               "columns": {
-                "2b25b1dc-9622-42db-957e-22a65474c5bd": {
-                  "customLabel": true,
-                  "dataType": "number",
-                  "isBucketed": false,
-                  "label": "Count",
-                  "operationType": "count",
-                  "params": {
-                    "emptyAsNull": true
-                  },
-                  "sourceField": "___records___"
-                },
                 "513fbd21-ddba-4464-90cd-db7aab6c6627": {
                   "customLabel": true,
                   "dataType": "string",
@@ -31,7 +20,6 @@
                   "label": "Top-Level Domain",
                   "operationType": "terms",
                   "params": {
-                    "accuracyMode": false,
                     "exclude": [],
                     "excludeIsRegex": false,
                     "include": [],
@@ -49,11 +37,22 @@
                     "size": 10
                   },
                   "sourceField": "dns.question.registered_domain.keyword"
+                },
+                "2b25b1dc-9622-42db-957e-22a65474c5bd": {
+                  "customLabel": true,
+                  "dataType": "number",
+                  "isBucketed": false,
+                  "label": "Count",
+                  "operationType": "count",
+                  "params": {
+                    "emptyAsNull": true
+                  },
+                  "sourceField": "___records___"
                 }
               },
+              "ignoreGlobalFilters": false,
               "incompleteColumns": {},
-              "indexPatternId": "logstash",
-              "sampling": 1
+              "indexPatternId": "logstash"
             }
           }
         },
@@ -81,27 +80,23 @@
       "visualization": {
         "columns": [
           {
-            "colorMode": "none",
-            "columnId": "513fbd21-ddba-4464-90cd-db7aab6c6627",
-            "oneClickFilter": true
+            "alignment": "right",
+            "columnId": "2b25b1dc-9622-42db-957e-22a65474c5bd"
           },
           {
-            "colorMode": "none",
-            "columnId": "2b25b1dc-9622-42db-957e-22a65474c5bd"
+            "alignment": "left",
+            "columnId": "513fbd21-ddba-4464-90cd-db7aab6c6627",
+            "oneClickFilter": true
           }
         ],
-        "density": "normal",
-        "headerRowHeight": "custom",
-        "headerRowHeightLines": 3,
+        "headerRowHeight": "single",
         "layerId": "c08ec5ed-e2fb-4e58-9108-17ffb4f34cd3",
         "layerType": "data",
         "paging": {
           "enabled": false,
           "size": 10
         },
-        "rowHeight": "custom",
-        "rowHeightLines": 1,
-        "showRowNumbers": false
+        "rowHeight": "single"
       }
     },
     "title": "DNS TLD Queries",
@@ -124,3 +119,370 @@
   "type": "lens",
   "typeMigrationVersion": "10.1.0"
 }
+[
+  {
+    "attributes": {
+      "description": "",
+      "state": {
+        "adHocDataViews": {},
+        "datasourceStates": {
+          "formBased": {
+            "currentIndexPatternId": "logstash",
+            "layers": {
+              "c08ec5ed-e2fb-4e58-9108-17ffb4f34cd3": {
+                "columnOrder": [
+                  "513fbd21-ddba-4464-90cd-db7aab6c6627",
+                  "2b25b1dc-9622-42db-957e-22a65474c5bd"
+                ],
+                "columns": {
+                  "513fbd21-ddba-4464-90cd-db7aab6c6627": {
+                    "customLabel": true,
+                    "dataType": "string",
+                    "isBucketed": true,
+                    "label": "Top-Level Domain",
+                    "operationType": "terms",
+                    "params": {
+                      "exclude": [],
+                      "excludeIsRegex": false,
+                      "include": [],
+                      "includeIsRegex": false,
+                      "missingBucket": false,
+                      "orderBy": {
+                        "columnId": "2b25b1dc-9622-42db-957e-22a65474c5bd",
+                        "type": "column"
+                      },
+                      "orderDirection": "desc",
+                      "otherBucket": false,
+                      "parentFormat": {
+                        "id": "terms"
+                      },
+                      "size": 10
+                    },
+                    "sourceField": "dns.question.registered_domain.keyword"
+                  },
+                  "2b25b1dc-9622-42db-957e-22a65474c5bd": {
+                    "customLabel": true,
+                    "dataType": "number",
+                    "isBucketed": false,
+                    "label": "Count",
+                    "operationType": "count",
+                    "params": {
+                      "emptyAsNull": true
+                    },
+                    "sourceField": "___records___"
+                  }
+                },
+                "ignoreGlobalFilters": false,
+                "incompleteColumns": {},
+                "indexPatternId": "logstash"
+              }
+            }
+          },
+          "indexpattern": {
+            "currentIndexPatternId": "logstash",
+            "layers": {}
+          },
+          "textBased": {
+            "indexPatternRefs": [
+              {
+                "id": "logstash",
+                "timeField": "@timestamp",
+                "title": "logstash-*"
+              }
+            ],
+            "layers": {}
+          }
+        },
+        "filters": [],
+        "internalReferences": [],
+        "query": {
+          "language": "kuery",
+          "query": ""
+        },
+        "visualization": {
+          "columns": [
+            {
+              "alignment": "right",
+              "columnId": "2b25b1dc-9622-42db-957e-22a65474c5bd"
+            },
+            {
+              "alignment": "left",
+              "columnId": "513fbd21-ddba-4464-90cd-db7aab6c6627",
+              "oneClickFilter": true
+            }
+          ],
+          "headerRowHeight": "single",
+          "layerId": "c08ec5ed-e2fb-4e58-9108-17ffb4f34cd3",
+          "layerType": "data",
+          "paging": {
+            "enabled": false,
+            "size": 10
+          },
+          "rowHeight": "single"
+        }
+      },
+      "title": "DNS TLD Queries",
+      "version": 2,
+      "visualizationType": "lnsDatatable"
+    },
+    "coreMigrationVersion": "8.8.0",
+    "id": "6408c8de-f15a-4133-8c6b-1da9818a4248",
+    "managed": false,
+    "namespaces": [
+      "default"
+    ],
+    "references": [
+      {
+        "id": "logstash",
+        "name": "indexpattern-datasource-layer-c08ec5ed-e2fb-4e58-9108-17ffb4f34cd3",
+        "type": "index-pattern"
+      }
+    ],
+    "type": "lens",
+    "typeMigrationVersion": "10.1.0"
+  }
+]
+{
+  "attributes": {
+    "description": "",
+    "state": {
+      "adHocDataViews": {},
+      "datasourceStates": {
+        "formBased": {
+          "currentIndexPatternId": "logstash",
+          "layers": {
+            "c08ec5ed-e2fb-4e58-9108-17ffb4f34cd3": {
+              "columnOrder": [
+                "513fbd21-ddba-4464-90cd-db7aab6c6627",
+                "2b25b1dc-9622-42db-957e-22a65474c5bd"
+              ],
+              "columns": {
+                "2b25b1dc-9622-42db-957e-22a65474c5bd": {
+                  "customLabel": true,
+                  "dataType": "number",
+                  "isBucketed": false,
+                  "label": "Count",
+                  "operationType": "count",
+                  "params": {
+                    "emptyAsNull": true
+                  },
+                  "sourceField": "___records___"
+                },
+                "513fbd21-ddba-4464-90cd-db7aab6c6627": {
+                  "customLabel": true,
+                  "dataType": "string",
+                  "isBucketed": true,
+                  "label": "Top-Level Domain",
+                  "operationType": "terms",
+                  "params": {
+                    "exclude": [],
+                    "excludeIsRegex": false,
+                    "include": [],
+                    "includeIsRegex": false,
+                    "missingBucket": false,
+                    "orderBy": {
+                      "columnId": "2b25b1dc-9622-42db-957e-22a65474c5bd",
+                      "type": "column"
+                    },
+                    "orderDirection": "desc",
+                    "otherBucket": false,
+                    "parentFormat": {
+                      "id": "terms"
+                    },
+                    "size": 10
+                  },
+                  "sourceField": "dns.question.registered_domain.keyword"
+                }
+              },
+              "ignoreGlobalFilters": false,
+              "incompleteColumns": {},
+              "indexPatternId": "logstash"
+            }
+          }
+        },
+        "indexpattern": {
+          "currentIndexPatternId": "logstash",
+          "layers": {}
+        },
+        "textBased": {
+          "indexPatternRefs": [
+            {
+              "id": "logstash",
+              "timeField": "@timestamp",
+              "title": "logstash-*"
+            }
+          ],
+          "layers": {}
+        }
+      },
+      "filters": [],
+      "internalReferences": [],
+      "query": {
+        "language": "kuery",
+        "query": ""
+      },
+      "visualization": {
+        "columns": [
+          {
+            "alignment": "right",
+            "columnId": "2b25b1dc-9622-42db-957e-22a65474c5bd"
+          },
+          {
+            "alignment": "left",
+            "columnId": "513fbd21-ddba-4464-90cd-db7aab6c6627",
+            "oneClickFilter": true
+          }
+        ],
+        "headerRowHeight": "single",
+        "layerId": "c08ec5ed-e2fb-4e58-9108-17ffb4f34cd3",
+        "layerType": "data",
+        "paging": {
+          "enabled": false,
+          "size": 10
+        },
+        "rowHeight": "single"
+      }
+    },
+    "title": "DNS TLD Queries",
+    "version": 2,
+    "visualizationType": "lnsDatatable"
+  },
+  "coreMigrationVersion": "8.8.0",
+  "id": "6408c8de-f15a-4133-8c6b-1da9818a4248",
+  "managed": false,
+  "namespaces": [
+    "default"
+  ],
+  "references": [
+    {
+      "id": "logstash",
+      "name": "indexpattern-datasource-layer-c08ec5ed-e2fb-4e58-9108-17ffb4f34cd3",
+      "type": "index-pattern"
+    }
+  ],
+  "type": "lens",
+  "typeMigrationVersion": "10.1.0"
+}
+[
+  {
+    "attributes": {
+      "description": "",
+      "state": {
+        "adHocDataViews": {},
+        "datasourceStates": {
+          "formBased": {
+            "currentIndexPatternId": "logstash",
+            "layers": {
+              "c08ec5ed-e2fb-4e58-9108-17ffb4f34cd3": {
+                "columnOrder": [
+                  "513fbd21-ddba-4464-90cd-db7aab6c6627",
+                  "2b25b1dc-9622-42db-957e-22a65474c5bd"
+                ],
+                "columns": {
+                  "2b25b1dc-9622-42db-957e-22a65474c5bd": {
+                    "customLabel": true,
+                    "dataType": "number",
+                    "isBucketed": false,
+                    "label": "Count",
+                    "operationType": "count",
+                    "params": {
+                      "emptyAsNull": true
+                    },
+                    "sourceField": "___records___"
+                  },
+                  "513fbd21-ddba-4464-90cd-db7aab6c6627": {
+                    "customLabel": true,
+                    "dataType": "string",
+                    "isBucketed": true,
+                    "label": "Top-Level Domain",
+                    "operationType": "terms",
+                    "params": {
+                      "exclude": [],
+                      "excludeIsRegex": false,
+                      "include": [],
+                      "includeIsRegex": false,
+                      "missingBucket": false,
+                      "orderBy": {
+                        "columnId": "2b25b1dc-9622-42db-957e-22a65474c5bd",
+                        "type": "column"
+                      },
+                      "orderDirection": "desc",
+                      "otherBucket": false,
+                      "parentFormat": {
+                        "id": "terms"
+                      },
+                      "size": 10
+                    },
+                    "sourceField": "dns.question.registered_domain.keyword"
+                  }
+                },
+                "ignoreGlobalFilters": false,
+                "incompleteColumns": {},
+                "indexPatternId": "logstash"
+              }
+            }
+          },
+          "indexpattern": {
+            "currentIndexPatternId": "logstash",
+            "layers": {}
+          },
+          "textBased": {
+            "indexPatternRefs": [
+              {
+                "id": "logstash",
+                "timeField": "@timestamp",
+                "title": "logstash-*"
+              }
+            ],
+            "layers": {}
+          }
+        },
+        "filters": [],
+        "internalReferences": [],
+        "query": {
+          "language": "kuery",
+          "query": ""
+        },
+        "visualization": {
+          "columns": [
+            {
+              "alignment": "right",
+              "columnId": "2b25b1dc-9622-42db-957e-22a65474c5bd"
+            },
+            {
+              "alignment": "left",
+              "columnId": "513fbd21-ddba-4464-90cd-db7aab6c6627",
+              "oneClickFilter": true
+            }
+          ],
+          "headerRowHeight": "single",
+          "layerId": "c08ec5ed-e2fb-4e58-9108-17ffb4f34cd3",
+          "layerType": "data",
+          "paging": {
+            "enabled": false,
+            "size": 10
+          },
+          "rowHeight": "single"
+        }
+      },
+      "title": "DNS TLD Queries",
+      "version": 2,
+      "visualizationType": "lnsDatatable"
+    },
+    "coreMigrationVersion": "8.8.0",
+    "id": "6408c8de-f15a-4133-8c6b-1da9818a4248",
+    "managed": false,
+    "namespaces": [
+      "default"
+    ],
+    "references": [
+      {
+        "id": "logstash",
+        "name": "indexpattern-datasource-layer-c08ec5ed-e2fb-4e58-9108-17ffb4f34cd3",
+        "type": "index-pattern"
+      }
+    ],
+    "type": "lens",
+    "typeMigrationVersion": "10.1.0"
+  }
+]

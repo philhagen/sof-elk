@@ -17,7 +17,7 @@
                   "customLabel": true,
                   "dataType": "string",
                   "isBucketed": true,
-                  "label": "DNS Query",
+                  "label": "Hostname",
                   "operationType": "terms",
                   "params": {
                     "exclude": [],
@@ -36,7 +36,6 @@
                     },
                     "size": 10
                   },
-                  "scale": "ordinal",
                   "sourceField": "dns.question.name.keyword"
                 },
                 "d321ad0e-6d8d-4b81-a36f-ab94162f91f5": {
@@ -48,7 +47,6 @@
                   "params": {
                     "emptyAsNull": true
                   },
-                  "scale": "ratio",
                   "sourceField": "___records___"
                 }
               },
@@ -95,7 +93,7 @@
         "layerId": "6c3e1aff-d447-49ea-92ae-d597980f5a20",
         "layerType": "data",
         "paging": {
-          "enabled": true,
+          "enabled": false,
           "size": 10
         },
         "rowHeight": "single"
